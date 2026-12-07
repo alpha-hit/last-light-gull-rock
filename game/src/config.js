@@ -14,6 +14,10 @@ export const SCENE_BOTTOM = VIEW_H - INV_H;
 export const NIGHT_SECONDS = 720;
 export const BEST_KEY = 'gull-rock-best-score-v1';
 
+// The Hint button in the HUD top bar (shared with the renderer and the
+// click handling, so the drawn button and the hit area never drift apart).
+export const HINT_BUTTON = { x: 1150, y: 14, w: 110, h: 36 };
+
 // The seven tasks the HUD counts. Sub-steps of the final lamp (wick, oil,
 // clean lens) are a checklist on the lamp itself, not separate tasks.
 export const TASKS = [

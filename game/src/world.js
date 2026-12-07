@@ -413,6 +413,49 @@ export function createWorld(random) {
       world.selectItem(item);
       return EVENT_EXAMINE;
     },
+    // A nudge toward the next unsolved step, in Wren's own words. The
+    // clock keeps running — a hint is help, not a pause.
+    hint() {
+      if (state.won || state.lost) return EVENT_NONE;
+      const f = state.flags;
+      let text;
+      if (!f.boatLifted) {
+        text = has('driftwood')
+          ? 'Hint — lever the rowboat with the driftwood spar. Something is buried under it.'
+          : 'Hint — pick up the driftwood spar on the beach. It looks strong enough to lever with.';
+      } else if (!has('brass-key')) {
+        text = 'Hint — the brass key is lying in the wet sand under the rowboat.';
+      } else if (!f.doorUnlocked) {
+        text = 'Hint — the brass key fits the iron door of the lighthouse.';
+      } else if (!has('lantern')) {
+        text = 'Hint — take the hand lantern from its hook by the door. The dark below will need it.';
+      } else if (!f.lanternLit) {
+        if (!has('oil-can')) text = 'Hint — the oil can hangs on a shelf in the cellar. Your hands can find it by feel in the dark.';
+        else if (!f.oilFilled) text = 'Hint — fill the oil can at the drum in the cellar (select the can, then click the drum).';
+        else if (!f.lanternFilled) text = 'Hint — pour oil into the hand lantern (select the oil can, then click the lantern).';
+        else if (!has('matches')) text = 'Hint — the tin of matches is on the cellar shelf, next to the oil can.';
+        else text = 'Hint — light the lantern with a match (select the matches, then click the lantern).';
+      } else if (!f.drawerOpened) {
+        text = state.clues.includes('logbook')
+          ? 'Hint — the logbook says the drawer dials turn to 2 — 1 — 4.'
+          : 'Hint — read the keeper’s logbook in the lamp room. It names the drawer code.';
+      } else if (!f.catFed) {
+        text = has('fish')
+          ? 'Hint — offer the dried fish to Marlow the cat. He guards the toolbox.'
+          : 'Hint — Marlow the cat guards the toolbox. There was dried fish in the supply crate on the shore.';
+      } else if (!f.crankFixed) {
+        text = 'Hint — the crank bolt wants Keeper Bram’s wrench: one firm turn, never force it.';
+      } else {
+        const c = lampChecklist();
+        if (!c.wick) text = 'Hint — fit the spare wick into the wick housing (select it, then click the housing).';
+        else if (!c.oil) text = 'Hint — oil the fitted wick with the oil can (select the can, then click the housing).';
+        else if (!c.lens) text = 'Hint — polish the salt-caked lens with the oiled rag.';
+        else if (!c.crank) text = 'Hint — free the jammed crank with the wrench.';
+        else text = 'Hint — everything is ready. Touch the lit hand lantern to the wick housing and light the lamp.';
+      }
+      addLog(text);
+      return EVENT_EXAMINE;
+    },
   };
   return world;
 }

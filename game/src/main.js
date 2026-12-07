@@ -3,7 +3,7 @@
 // ?seed=N fixes the night; ?shot=start|play|puzzle|end stages a screenshot
 // scene and sets window.__shotReady when it has painted.
 
-import { BEST_KEY } from './config.js';
+import { BEST_KEY, HINT_BUTTON } from './config.js';
 import { createRandom } from './random.js';
 import {
   EVENT_ERROR,
@@ -14,7 +14,7 @@ import {
   EVENT_WIN,
   createWorld,
 } from './world.js';
-import { ACTION_CONFIRM, ACTION_LOG, ACTION_MUTE, ACTION_PAUSE, createInput } from './input.js';
+import { ACTION_CONFIRM, ACTION_HINT, ACTION_LOG, ACTION_MUTE, ACTION_PAUSE, createInput } from './input.js';
 import {
   SCREEN_LOG,
   SCREEN_LOSE,
@@ -124,6 +124,13 @@ function runGame() {
       if (screen === SCREEN_PLAY) { screen = SCREEN_LOG; announce('Log open. The clock is paused while you read.'); }
       else if (screen === SCREEN_LOG) { screen = SCREEN_PLAY; announce('Log closed.'); }
     }
+    if (actions & ACTION_HINT) {
+      if (screen === SCREEN_PLAY) {
+        world.hint();
+        audio.click();
+        announce(world.state.message);
+      }
+    }
     const slot = input.takeSlot();
     if (slot >= 0 && screen === SCREEN_PLAY) {
       const events = world.toggleSlot(slot);
@@ -136,6 +143,14 @@ function runGame() {
       if (screen === SCREEN_PAUSED) { screen = SCREEN_PLAY; continue; }
       if (screen === SCREEN_LOG) { screen = SCREEN_PLAY; continue; }
       if (screen !== SCREEN_PLAY) continue;
+      // The Hint button lives in the HUD top bar.
+      if (click.x >= HINT_BUTTON.x && click.x <= HINT_BUTTON.x + HINT_BUTTON.w
+        && click.y >= HINT_BUTTON.y && click.y <= HINT_BUTTON.y + HINT_BUTTON.h) {
+        world.hint();
+        audio.click();
+        announce(world.state.message);
+        continue;
+      }
       const s = slotAt(click.x, click.y);
       if (s >= 0) {
         const item = world.state.inventory[s];

@@ -30,11 +30,13 @@ item — to use it there. Hovering a thing names it.
   light the great lamp.
 - **5 clues** in the log (L to read it), **6 named feats**, a countdown to
   dawn, and a score from tasks, clues, feats and time left.
+- Stuck? Press **H** or click **Hint** in the top bar — Wren nudges you
+  toward the next step, in her own words. The clock keeps running.
 - Win by lighting the lamp with wick fitted, wick oiled, lens clean and
   crank free. Lose when the clock reaches dawn.
 
-Keys: Enter/click to begin or retry, L for the log, Esc/P to pause, M to
-mute, 1–9 to pick inventory items.
+Keys: Enter/click to begin or retry, L for the log, H for a hint, Esc/P to
+pause, M to mute, 1–9 to pick inventory items.
 
 ## The puzzle chain
 

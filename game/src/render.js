@@ -2,7 +2,7 @@
 // Flat, storybook art in canvas 2D: storm sea, stone, warm lamplight.
 // Nothing is loaded from anywhere; every pixel is drawn here.
 
-import { CLUES, FEATS, ITEM_DEFS, SCENE_NAMES, TASKS, VIEW_H, VIEW_W } from './config.js';
+import { CLUES, FEATS, HINT_BUTTON, ITEM_DEFS, SCENE_NAMES, TASKS, VIEW_H, VIEW_W } from './config.js';
 
 export const SCREEN_TITLE = 'title';
 export const SCREEN_PLAY = 'play';
@@ -388,8 +388,17 @@ function drawHud(ctx, state, time) {
   text(ctx, SCENE_NAMES[state.scene], 560, 40, 18, '#c9b98a', 'left');
   const urgent = state.timer < 120 && !state.won;
   text(ctx, `⏱ ${fmtTime(state.timer)} to dawn`, 760, 40, 20, urgent ? '#ff9a7a' : '#e8dcc0', 'left', 'Georgia, serif', 'bold');
-  // Tasks and clues, right-aligned at the far edge.
-  text(ctx, `Tasks ${state.tasks.length}/${TASKS.length}   ·   Clues ${state.clues.length}/${CLUES.length}`, 1260, 40, 16, '#9fb4c8', 'right');
+  // Tasks and clues, right-aligned just left of the Hint button.
+  text(ctx, `Tasks ${state.tasks.length}/${TASKS.length}   ·   Clues ${state.clues.length}/${CLUES.length}`, 1135, 40, 16, '#9fb4c8', 'right');
+  // Hint button: a nudge toward the next step, H key or click.
+  ctx.fillStyle = '#2a2f1a';
+  rr(ctx, HINT_BUTTON.x, HINT_BUTTON.y, HINT_BUTTON.w, HINT_BUTTON.h, 8);
+  ctx.fill();
+  ctx.strokeStyle = '#d8b45a';
+  ctx.lineWidth = 1.5;
+  rr(ctx, HINT_BUTTON.x, HINT_BUTTON.y, HINT_BUTTON.w, HINT_BUTTON.h, 8);
+  ctx.stroke();
+  text(ctx, '💡 Hint (H)', HINT_BUTTON.x + HINT_BUTTON.w / 2, HINT_BUTTON.y + 24, 16, '#ffe9a8', 'center', 'Georgia, serif', 'bold');
 }
 
 function drawInventory(ctx, state) {
@@ -397,7 +406,7 @@ function drawInventory(ctx, state) {
   ctx.fillRect(0, 624, VIEW_W, 96);
   ctx.fillStyle = '#2a2f3a';
   ctx.fillRect(0, 624, VIEW_W, 2);
-  text(ctx, 'INVENTORY — click an item, then click where to use it  ·  L: log  ·  Esc: pause', 20, 648, 14, '#8a8f99', 'left');
+  text(ctx, 'INVENTORY — click an item, then click where to use it  ·  L: log  ·  H: hint  ·  Esc: pause', 20, 648, 14, '#8a8f99', 'left');
   const slots = 9;
   const slotW = 86;
   const startX = 20;

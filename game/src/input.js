@@ -6,6 +6,7 @@ export const ACTION_CONFIRM = 1;
 export const ACTION_PAUSE = 2;
 export const ACTION_LOG = 4;
 export const ACTION_MUTE = 8;
+export const ACTION_HINT = 16;
 
 export function createInput(canvas) {
   let actions = 0;
@@ -37,6 +38,7 @@ export function createInput(canvas) {
     if (k === 'enter' || k === ' ') actions |= ACTION_CONFIRM;
     else if (k === 'escape' || k === 'p') actions |= ACTION_PAUSE;
     else if (k === 'l') actions |= ACTION_LOG;
+    else if (k === 'h') actions |= ACTION_HINT;
     else if (k === 'm') actions |= ACTION_MUTE;
     else if (k >= '1' && k <= '9') selectedSlot = Number(k) - 1;
   });
